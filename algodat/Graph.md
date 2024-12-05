@@ -1,0 +1,1 @@
+[Graph-Datenstruktur](uploads/761681114cb2b32fbbed563b7050258c/Graph.pdf) with explanation for design decisions
