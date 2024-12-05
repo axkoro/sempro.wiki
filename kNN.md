@@ -1,0 +1,1 @@
+[First draft](uploads/31b94ec63186ba8aa7ba47ba738eb532/kNN.pdf) with explanation for design decisions
