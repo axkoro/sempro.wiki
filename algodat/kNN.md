@@ -16,5 +16,5 @@
 
 * Encapsulate member variable access (i.e. use setters and getters)
   * What's the impact on performance? (→ Benchmark)
-    * Should be negligible, since compilers usually inline simple setters & getters
+    * Should be negligible, since compilers usually optimize **inline** setters & getters
 * Flag imputed features, so that they may be ignored for future imputations
