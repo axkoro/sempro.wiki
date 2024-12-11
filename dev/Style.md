@@ -1,6 +1,7 @@
 ---
 title: Style
 ---
+
 # Formatting
 
 1. Install _clang-format_
