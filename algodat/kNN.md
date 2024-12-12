@@ -11,10 +11,9 @@
   * Might improve cache efficiency because all operations on the feature vector of a neighbour are performed in a batch (see [principle of locality](https://en.wikipedia.org/wiki/Locality_of_reference)).
   * Will need three additional arrays, on the other hand.
   * → Benchmark this, if there's time
+* Use iterators instead of copying vectors (e.g. in `get_neighbours`)
+* Inline getters and setters
 
 ## Other Things to Try
 
-* Encapsulate member variable access (i.e. use setters and getters)
-  * What's the impact on performance? (→ Benchmark)
-    * Should be negligible, since compilers usually optimize **inline** setters & getters
 * Flag imputed features, so that they may be ignored for future imputations
