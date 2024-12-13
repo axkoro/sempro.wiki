@@ -1,2 +1,0 @@
-Pybind11 is a lightweight header-only library for creating Python bindings for C++ code. For detailed instructions and examples, visit the official documentation:
-[Pybind11 Official Documentation](https://pybind11.readthedocs.io/en/stable/)
