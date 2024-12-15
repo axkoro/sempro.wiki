@@ -4,8 +4,8 @@
 
 * Strategy for filling features that couldn't be imputed from the neighbourhood
   * Current: calculate global average of the feature on-demand and every time this case occurs
-  * Optimization: store the calculated result (e.g. in a HashMap), instead of calculating it repeatedly
-    * might lead to worse performance, because changes in the actual global average will not be represented
+  * Optimization: store the calculated result (e.g. in a HashMap), instead of calculating it repeatedly :white_check_mark: 
+    * might lead to worse performance, because changes in the actual global average will not be represented 
     * will increase solving times, especially in graphs with a lot of isolated nodes
 * **Parallelization**
 * In the second for-loop: Iterate over neighbourhood instead of iteration over the features (see [draft](uploads/31b94ec63186ba8aa7ba47ba738eb532/kNN.pdf))
