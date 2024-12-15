@@ -3,7 +3,7 @@
 ## Potential Optimizations
 
 * Strategy for filling features that couldn't be imputed from the neighbourhood
-  * Current: calculate global average of the feature on-demand and every time this case occurs
+  * ~Current: calculate global average of the feature on-demand and every time this case occurs~
   * Optimization: store the calculated result (e.g. in a HashMap), instead of calculating it repeatedly :white_check_mark: 
     * might lead to worse performance, because changes in the actual global average will not be represented 
     * will increase solving times, especially in graphs with a lot of isolated nodes
