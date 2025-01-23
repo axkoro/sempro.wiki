@@ -11,3 +11,9 @@ title: LouvainCommunityDetection
    * This indicates that `community_connections` isn't properly updated when nodes are being moved.
    * This is provisionally "fixed" by skipping non-existent communities when building `new_community_connections`.
 3. Modularity seems to increase following `aggregate_communities()` but since no nodes are moved the modularity should probably not be changing (since inner weights and total weights don't change).
+
+# Algorithm
+
+* Formula for calculating modularity gain from moving a node:
+  * ![Bildschirmfoto 2025-01-23 um 14.40.43.png](uploads/24956163cf3594644e5ee9f7a037c68b/Bildschirmfoto_2025-01-23_um_14.40.43.png){width=623 height=75}
+  * [Source](https://arxiv.org/abs/0803.0476)
