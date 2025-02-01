@@ -4,3 +4,4 @@ kNN: algodat/kNN
 Developer-Guide: dev
 Style: dev/Style
 dev/Py: dev/Pybind
+algodat/{new_page_title}: algodat/skipgram
