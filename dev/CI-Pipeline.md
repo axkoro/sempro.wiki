@@ -1,4 +1,6 @@
-## Docker Image Management for CI Pipeline
+## Docker Images
+
+To speed up the pipeline we use pre-built Docker images with all of the project's requirements. This removes the need to install them on every run.
 
 ### Directory Structure
 
@@ -16,19 +18,19 @@
 
 ```bash
 # Python image
-docker build -t gitlab.informatik.hu-berlin.de:4567/axkoro/sempro:python .docker/python/
+cd sempro
+docker build -f .docker/python/Dockerfile -t gitlab.informatik.hu-berlin.de:4567/axkoro/sempro:python .
 
 # C++ image
-docker build -t gitlab.informatik.hu-berlin.de:4567/axkoro/sempro:cpp .docker/cpp/
+cd sempro
+docker build -f .docker/python/Dockerfile -t gitlab.informatik.hu-berlin.de:4567/axkoro/sempro:cpp .
 ```
 
 2. Push to registry:
 
 ```bash
-# Login first
 docker login gitlab.informatik.hu-berlin.de:4567
 
-# Push images
 docker push gitlab.informatik.hu-berlin.de:4567/axkoro/sempro:python
 docker push gitlab.informatik.hu-berlin.de:4567/axkoro/sempro:cpp
 ```
