@@ -4,6 +4,7 @@ title: Skip-Gram model
 
 
 
+
 # Theoretical Background
 
 ## Skip-gram Model (Word2Vec-style)

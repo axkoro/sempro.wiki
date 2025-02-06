@@ -6,3 +6,4 @@ Style: dev/Style
 dev/Py: dev/Pybind
 algodat/{new_page_title}: algodat/skipgram
 algodat/attributed-deepwalk/skipgram: algodat/skipgram
+algodat/skipgram: algodat/Attributed-DeepWalk/skipgram
