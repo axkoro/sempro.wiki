@@ -2,6 +2,7 @@
 title: Skip-Gram model
 ---
 
+
 # Theoretical Background
 
 ## Skip-gram Model (Word2Vec-style)
@@ -15,6 +16,7 @@ title: Skip-Gram model
 ## Negative Sampling
 
 * **Problem**: A full softmax over all nodes is computationally expensive.
+ * The DeepWalk paper proposes using a hierarchical softmax but later methods (e. g.) node2vec use negative sampling instead. This also much simpler to implement.
 * **Solution**: Instead, update only the positive example and a small number ($`k`$) of negative examples per training instance.
 * **Loss Function**: The objective for a single pair $`(c, o)`$with negative samples is given by
 
