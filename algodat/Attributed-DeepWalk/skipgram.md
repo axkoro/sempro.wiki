@@ -5,6 +5,7 @@ title: Skip-Gram model
 
 
 
+
 # Theoretical Background
 
 ## Skip-gram Model (Word2Vec-style)
@@ -16,8 +17,8 @@ title: Skip-Gram model
 <details><summary>The Model</summary>
 ![Model](uploads/deb430bab61c2eca9b41cdf303bdefaf/Model.jpg)
 </details>
-<details><summary>Forward Pass</summary>
-
+<details><summary>Forward Pass (using negative sampling optimization)</summary>
+![Forward_Pass](uploads/7d29c2a714510692948c5fa4ac9477a0/Forward_Pass.jpg)
 </details>
 
 ## Optimization: Negative Sampling
