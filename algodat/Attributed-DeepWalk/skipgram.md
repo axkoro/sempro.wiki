@@ -4,6 +4,7 @@ title: Skip-Gram model
 
 
 
+
 # Theoretical Background
 
 ## Skip-gram Model (Word2Vec-style)
@@ -12,13 +13,17 @@ title: Skip-Gram model
   * Originally, the paper did this for words and sentences instead of nodes and random walks.
 * **Key Idea**: For a given center node in a random walk, the model predicts the nodes within a specified window around. Each (center, context) pair forms a training example.
 * **Model**: The model consists of only one hidden layer.
-  * 
+<details><summary>The Model</summary>
+![Model](uploads/deb430bab61c2eca9b41cdf303bdefaf/Model.jpg)
+</details>
+<details><summary>Forward Pass</summary>
 
+</details>
 
 ## Optimization: Negative Sampling
 
 * **Problem**: A full softmax over the entire output vector is computationally expensive.
- * The DeepWalk paper proposes using a hierarchical softmax but later methods (e. g.) node2vec use negative sampling instead. This also much simpler to implement.
+  * The DeepWalk paper proposes using a hierarchical softmax but later methods (e. g.) node2vec use negative sampling instead. This also much simpler to implement.
 * **Solution**: Instead, update only:
   * the weights corresponding to the output component of the true ("positive") result, and
   * the weights corresponding to a small number ($`k`$) of nodes that shouldn't have been predicted by the model ("negative") per training instance.
