@@ -6,6 +6,7 @@ title: Skip-Gram model
 
 
 
+
 # Theoretical Background
 
 ## Skip-gram Model (Word2Vec-style)
@@ -36,3 +37,4 @@ title: Skip-Gram model
 
 where $`\sigma(x)=\frac{1}{1+e^{-x}}`$.
 
+* Sources: [original paper](https://arxiv.org/pdf/1402.3722), [simple explanation](https://mccormickml.com/2017/01/11/word2vec-tutorial-part-2-negative-sampling/)
