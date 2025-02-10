@@ -11,7 +11,7 @@ Source: [original paper](https://link.springer.com/article/10.1007/s00607-021-00
 
 1. Calculating the edge weights
    * `fusion_coefficient`
-     * Typical values: between 0.5 and 0.6 [\[1\]](#1)
+     * Typical values: between 0.5 and 0.6 [\[1\]](1)
 2. Random Walks
    * `walk_length`
      * Typical values: 80 [^1]
