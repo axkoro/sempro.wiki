@@ -1,6 +1,7 @@
 ---
-title: LouvainCommunityDetection
+title: Louvain Community Detection
 ---
+
 # Current Issues
 
 1. Modularity seems to decrease following the last call of `optimize_modularity()` before the algorithm terminates.
