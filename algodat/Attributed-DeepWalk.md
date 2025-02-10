@@ -11,10 +11,10 @@ Source: [original paper](https://link.springer.com/article/10.1007/s00607-021-00
 
 1. Calculating the edge weights
    * `fusion_coefficient`
-     * Typical values: between 0.5 and 0.6 [\[1\]](https://link.springer.com/article/10.1007/s00607-021-00982-2)
+     * Typical values: between 0.5 and 0.6 [\[1\]](#1)
 2. Random Walks
    * `walk_length`
-     * Typical values: 80 [\[1\]]
+     * Typical values: 80 [^1]
    * `num_walks`
      * Typical values: 10 [\[1\]]
 3. Training the Skip-gram model
@@ -32,3 +32,7 @@ Source: [original paper](https://link.springer.com/article/10.1007/s00607-021-00
      * Typical values: 
 4. Imputing features
    * TODO
+
+
+<a id="1">[1]</a>
+https://link.springer.com/article/10.1007/s00607-021-00982-2
