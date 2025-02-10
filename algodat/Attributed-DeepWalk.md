@@ -27,9 +27,9 @@ Source: [original paper](https://link.springer.com/article/10.1007/s00607-021-00
    * `smoothing_exponent`
      * Typical values: 0.75[^3]
    * `num_epochs`
-     * Typical values: 1[^1][^2]
+     * Typical values: 1[^1][^2], 1-3[^4]
    * `learning_rate`
-     * Typical values: 2,5 %[^2]
+     * Typical values: 2,5 %[^2][^4]
 4. Imputing features
    * TODO
 
@@ -37,3 +37,4 @@ Source: [original paper](https://link.springer.com/article/10.1007/s00607-021-00
 [^1]: [Attributed DeepWalk paper](https://link.springer.com/article/10.1007/s00607-021-00982-2e)
 [^2]: [DeepWalk paper](https://arxiv.org/abs/1403.6652)
 [^3]: [Negative Sampling paper](https://arxiv.org/abs/1310.4546)
+[^4]: [Word2vec paper](https://arxiv.org/pdf/1301.3781)
