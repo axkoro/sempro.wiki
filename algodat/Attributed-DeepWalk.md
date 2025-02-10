@@ -26,6 +26,9 @@ Source: [original paper](https://link.springer.com/article/10.1007/s00607-021-00
      * Typical values: 5–20 and 2-5 for "large" datasets[^3]
    * `smoothing_exponent`
      * Typical values: 0.75[^3]
+     * _Actually_, the distribution itself from which the negative samples are drawn is a parameter.
+       * The _unigram distribution_ with an exponent of 3/4 outperformed other distributions in Word2vec[^3].
+       * Our way of actually _measuring_ the distribution and then smoothing it by exponentiating is probably more accurate (but also more expensive).
    * `num_epochs`
      * Typical values: 1[^1][^2], 1-3[^4]
    * `learning_rate`
