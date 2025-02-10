@@ -11,27 +11,29 @@ Source: [original paper](https://link.springer.com/article/10.1007/s00607-021-00
 
 1. Calculating the edge weights
    * `fusion_coefficient`
-     * Typical values: between 0.5 and 0.6[^1]
+     * Typical values: 0.5-0.6[^1]
 2. Random Walks
    * `walk_length`
-     * Typical values: 80[^1]
+     * Typical values: 80[^1], 10-80[^2]
    * `num_walks`
-     * Typical values: 10[^1]
+     * Typical values: 10[^1], 1-50[^2]
 3. Training the Skip-gram model
    * `embedding_size`
-     * Typical values: 128[^1]
+     * Typical values: 128[^1][^2], 32-256[^2]
    * `context_window`
-     * Typical values: 10[^1]
+     * Typical values: 10[^1][^2]
    * `num_negative_samples`
-     * Typical values: 
+     * Typical values: 5–20 and 2-5 for "large" datasets[^3]
    * `smoothing_exponent`
-     * Typical values: 
+     * Typical values: 0.75[^3]
    * `num_epochs`
-     * Typical values: 1[^1]
+     * Typical values: 1[^1][^2]
    * `learning_rate`
-     * Typical values: 
+     * Typical values: 2,5 %[^2]
 4. Imputing features
    * TODO
 
 
-[^1]: Berahmand, K., Nasiri, E., Rostami, M. et al. A modified DeepWalk method for link prediction in attributed social network. Computing 103, 2227–2249 ([2021](https://link.springer.com/article/10.1007/s00607-021-00982-2e)).
+[^1]: [Attributed DeepWalk paper](https://link.springer.com/article/10.1007/s00607-021-00982-2e)
+[^2]: [DeepWalk paper](https://arxiv.org/abs/1403.6652)
+[^3]: [Negative Sampling paper](https://arxiv.org/abs/1310.4546)
