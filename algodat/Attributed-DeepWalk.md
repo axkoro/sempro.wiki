@@ -26,5 +26,9 @@ Source: [original paper](https://link.springer.com/article/10.1007/s00607-021-00
      * Typical values: 
    * `smoothing_exponent`
      * Typical values: 
+   * `num_epochs`
+     * Typical values: 1 [\[1\]]
+   * `learning_rate`
+     * Typical values: 
 4. Imputing features
    * TODO
