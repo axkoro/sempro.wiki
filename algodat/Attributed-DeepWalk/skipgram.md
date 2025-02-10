@@ -1,17 +1,18 @@
 ---
 title: Skip-Gram model
 ---
+
 # Theoretical Background
 
-### Skip-gram Model (Word2Vec-style)
+### Skip-gram Model
 
 * **Goal**: Learn vector embeddings for nodes by training a neural network to predict surrounding nodes in a Random Walk given a center node (so-called "context nodes").
-  * Originally, the paper did this for words and sentences instead of nodes and random walks.
+  * Originally, the [Word2vec paper](https://arxiv.org/abs/1301.3781) did this for words and sentences instead of nodes and random walks.
 * **Key Idea**: For a given center node in a random walk, the model predicts the nodes within a specified window around. Each (center, context) pair forms a training example.
 * **Model**: The model consists of only one hidden layer.
 
 <details>
-<summary>The Model</summary>
+<summary>Illustration of the model's layers</summary>
 
 ![Model](uploads/deb430bab61c2eca9b41cdf303bdefaf/Model.jpg)
 
@@ -19,12 +20,19 @@ title: Skip-Gram model
 
 ### Optimization: Negative Sampling
 
-* **Problem**: A full softmax over the entire output vector is computationally expensive.
-  * The DeepWalk paper proposes using a hierarchical softmax but later methods (e. g.) node2vec use negative sampling instead. This also much simpler to implement.
-* **Solution**: Instead, update only:
-  * the weights corresponding to the output component of the true ("positive") result, and
-  * the weights corresponding to a small number ($`k`$) of nodes that shouldn't have been predicted by the model ("negative") per training instance.
-* **Loss Function**: The training objective for a single pair $`(c, o)`$ with negative samples is given by
+* **Problem**: 
+  * Theoretically, for each training pair we would have to perform two matrix-vector multiplications and then apply a [softmax function](https://de.wikipedia.org/wiki/Softmax-Funktion) over the entire output vector: $`y = \sigma(W' \cdot (W \cdot x))`$. Since the input vector is one-hot encoded, the first multiplication is actually only selecting a single column from $`W`$. But the second multiplication would require $` \text{embedding\_size} \cdot \text{num\_nodes} `$ double multiplications. Then we would have to apply the softmax to this vector which requires $` O(\text{num\_nodes}) `$ exponentiation, summing and division operations. We would then have to propagate back and update all $`\text{embedding\_size} \cdot \text{num\_nodes}`$ weights in $`W'`$.
+    * This would be computationally prohibitive (remember: we're doing this for every training pair).
+* **Solution**: 
+  * The [DeepWalk paper](https://arxiv.org/abs/1403.6652) proposes using a hierarchical softmax but later methods (e.g. [node2vec](https://arxiv.org/abs/1607.00653)) use negative sampling instead.
+  * Update only:
+    * the weights corresponding to the output component of the true ("positive") result, and
+    * the weights corresponding to a small number ($`k`$) of nodes that shouldn't have been predicted by the model ("negative") per training instance.
+  * This means we only have to calculate $`k+1`$ dot-products (see section _Forward Pass_ for why), apply the [sigmoid function](https://de.wikipedia.org/wiki/Sigmoidfunktion) on each of those ($`O(1)`$ per application) and then propagate back, where we also only need to update $`k+1`$ rows in $`W'`$.
+    * Our $`k`$ is typically much much smaller than the original $`\text{num\_nodes}`$ (typically something like 5-20).
+* **Loss Function**:
+  * See _Algorithm_ section below for explanation where these symbols and operations come from.
+  * The training objective for a single pair $`(c, o)`$ with negative samples is
 
 ```math
 \log \sigma(\mathbf{v}'_o \cdot \mathbf{v}_c)+ \sum_{n \in \text{negatives}} \log \sigma(-\mathbf{v}'_n \cdot \mathbf{v}_c)
@@ -32,9 +40,12 @@ title: Skip-Gram model
 
 where $`\sigma(x)=\frac{1}{1+e^{-x}}`$.
 
-* Sources: [original paper](https://arxiv.org/pdf/1402.3722), [simple explanation](https://mccormickml.com/2017/01/11/word2vec-tutorial-part-2-negative-sampling/)
+Sources: [original paper](https://arxiv.org/pdf/1402.3722), [simple explanation](https://mccormickml.com/2017/01/11/word2vec-tutorial-part-2-negative-sampling/)
 
-### Forward Pass (using negative sampling optimization)
+
+# Algorithm
+
+### Forward Pass (using Negative Sampling)
 
 ![Forward_Pass](uploads/7d29c2a714510692948c5fa4ac9477a0/Forward_Pass.jpg)
 
@@ -178,26 +189,4 @@ Summing over all terms:
   = \bigl(1 - \sigma(v'_o \cdot v_c)\bigr) \, v'_o 
     - \sum_{n \in \text{negatives}} \sigma\bigl(v'_n \cdot v_c\bigr) \, v'_n.
 }
-```
-
-**Summary of the Gradients:**
-
-- **Positive output vector $`v'_o`$:**
-
-```math
-\frac{\partial J}{\partial v'_o} = \bigl(1 - \sigma(v'_o \cdot v_c)\bigr) \, v_c.
-```
-
-- **Negative sample vector $`v'_n`$:**
-
-```math
-\frac{\partial J}{\partial v'_n} = -\sigma\bigl(v'_n \cdot v_c\bigr) \, v_c.
-```
-
-- **Center word vector $`v_c`$:**
-
-```math
-\frac{\partial J}{\partial v_c} 
-  = \bigl(1 - \sigma(v'_o \cdot v_c)\bigr) \, v'_o 
-    - \sum_{n \in \text{negatives}} \sigma\bigl(v'_n \cdot v_c\bigr) \, v'_n.
 ```
