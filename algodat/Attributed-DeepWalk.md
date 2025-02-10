@@ -1,8 +1,30 @@
-### Algorithm
+# Algorithm
 
 1. Calculate edge weights based on feature similarity and structural similarity
 2. Perform random walks (that take these edge weights into account)
-3. Generate node embeddings using stochastic gradient descent (from the random walk results)
+3. Generate node embeddings by training the Skip-gram model (using the random walk results)
 4. Impute missing features using nodes that have similar embeddings
 
 Source: [original paper](https://link.springer.com/article/10.1007/s00607-021-00982-2) & lecture slides
+
+# Parameters
+
+1. Calculating the edge weights
+   * `fusion_coefficient`
+     * Typical values: between 0.5 and 0.6 [\[1\]](https://link.springer.com/article/10.1007/s00607-021-00982-2)
+2. Random Walks
+   * `walk_length`
+     * Typical values: 80 [\[1\]]
+   * `num_walks`
+     * Typical values: 10 [\[1\]]
+3. Training the Skip-gram model
+   * `embedding_size`
+     * Typical values: 128 [\[1\]]
+   * `context_window`
+     * Typical values: 10 [\[1\]]
+   * `num_negative_samples`
+     * Typical values: 
+   * `smoothing_exponent`
+     * Typical values: 
+4. Imputing features
+   * TODO
