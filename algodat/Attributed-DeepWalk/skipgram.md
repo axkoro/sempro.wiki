@@ -1,12 +1,11 @@
 ---
 title: Skip-Gram model
 ---
-
 # Theoretical Background
 
 ### Skip-gram Model
 
-* **Goal**: Learn vector embeddings for nodes by training a neural network to predict surrounding nodes in a Random Walk given a center node (so-called "context nodes").
+* **Goal**: Learn vector embeddings for nodes by training a neural network to predict surrounding nodes in a Random Walk given a center node.
   * Originally, the [Word2vec paper](https://arxiv.org/abs/1301.3781) did this for words and sentences instead of nodes and random walks.
 * **Key Idea**: For a given center node in a random walk, the model predicts the nodes within a specified window around. Each (center, context) pair forms a training example.
 * **Model**: The model consists of only one hidden layer.
@@ -20,10 +19,10 @@ title: Skip-Gram model
 
 ### Optimization: Negative Sampling
 
-* **Problem**: 
-  * Theoretically, for each training pair we would have to perform two matrix-vector multiplications and then apply a [softmax function](https://de.wikipedia.org/wiki/Softmax-Funktion) over the entire output vector: $`y = \sigma(W' \cdot (W \cdot x))`$. Since the input vector is one-hot encoded, the first multiplication is actually only selecting a single column from $`W`$. But the second multiplication would require $` \text{embedding\_size} \cdot \text{num\_nodes} `$ double multiplications. Then we would have to apply the softmax to this vector which requires $` O(\text{num\_nodes}) `$ exponentiation, summing and division operations. We would then have to propagate back and update all $`\text{embedding\_size} \cdot \text{num\_nodes}`$ weights in $`W'`$.
+* **Problem**:
+  * Theoretically, for each training pair we would have to perform two matrix-vector multiplications and then apply a [softmax function](https://de.wikipedia.org/wiki/Softmax-Funktion) over the entire output vector: $`y = \sigma(W' \cdot (W \cdot x))`$. Since the input vector is one-hot encoded, the first multiplication is actually only selecting a single column from $`W`$. But the second multiplication would require $`\text{embedding\_size} \cdot \text{num\_nodes}`$ double multiplications. Then we would have to apply the softmax to this vector which requires $`O(\text{num\_nodes})`$ exponentiation, summing and division operations. We would then have to propagate back and update all $`\text{embedding\_size} \cdot \text{num\_nodes}`$ weights in $`W'`$.
     * This would be computationally prohibitive (remember: we're doing this for every training pair).
-* **Solution**: 
+* **Solution**:
   * The [DeepWalk paper](https://arxiv.org/abs/1403.6652) proposes using a hierarchical softmax but later methods (e.g. [node2vec](https://arxiv.org/abs/1607.00653)) use negative sampling instead.
   * Update only:
     * the weights corresponding to the output component of the true ("positive") result, and
@@ -41,7 +40,6 @@ title: Skip-Gram model
 where $`\sigma(x)=\frac{1}{1+e^{-x}}`$.
 
 Sources: [original paper](https://arxiv.org/pdf/1402.3722), [simple explanation](https://mccormickml.com/2017/01/11/word2vec-tutorial-part-2-negative-sampling/)
-
 
 # Algorithm
 
