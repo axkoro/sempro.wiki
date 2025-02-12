@@ -7,7 +7,7 @@ title: Skip-Gram model
 
 * **Goal**: Learn vector embeddings for nodes by training a neural network to predict surrounding nodes in a Random Walk given a center node.
   * Originally, the [Word2vec paper](https://arxiv.org/abs/1301.3781) did this for words and sentences instead of nodes and random walks.
-* **Key Idea**: For a given center node in a random walk, the model predicts the nodes within a specified window around. Each (center, context) pair forms a training example.
+* **Key Idea**: For a given center node in a random walk, the model predicts the nodes within a specified window around it. Each (center, context) pair forms a training example.
 * **Model**: The model consists of only one hidden layer.
 
 <details>
