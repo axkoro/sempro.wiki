@@ -1,12 +1,17 @@
 ---
 title: Style
 ---
-
 # Formatting
 
-1. Install _clang-format_
-   * If using VSCode: Install [_C/C++_](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools) extension
-2. Setup „Format on Save“ in your editor
+1. Install _clang-format_ (should already ship with _clang_ and _MinGW_)
+   * To check whether you have it installed: `where clang-format` (in your shell)
+2. Setup clang-format as the default editor in your editor
+   * In VSCode:
+     1. Install the [clang-format extension](https://marketplace.visualstudio.com/items?itemName=xaver.clang-format)
+     2. Setup clang-format as default formatter
+        * add `"editor.defaultFormatter": "xaver.clang-format"` to your settings.json
+     3. Activate „Format on Save“
+        * add `"editor.formatOnSave": true` to your settings.json
 3. Enjoy
 
 # Naming Convention
