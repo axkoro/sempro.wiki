@@ -5,7 +5,7 @@ title: Style
 
 1. Install _clang-format_ (should already ship with _clang_ or _MinGW_)
    * To check whether you have it installed: `where clang-format` (in your shell)
-2. Setup clang-format as the default editor in your editor
+2. Setup clang-format as the default formatter in your editor
    * In VSCode:
      1. Install the [clang-format extension](https://marketplace.visualstudio.com/items?itemName=xaver.clang-format)
      2. Setup clang-format as default formatter
