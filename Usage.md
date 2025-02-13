@@ -31,7 +31,7 @@ imputed_graph = imputer.impute()
 imputed_graph.save(output_file)
 ```
 
-The python Graph class will wrap the actual C++ graph class (i.e. Graph\<double, Graph, Graph) depending on the `feature_type` that was passed
+The python Graph class will wrap the actual C++ graph class (i.e. Graph\<double\>, Graph\<int\>, Graph\<bool\>) depending on the `feature_type` that was passed
 
 # Input files
 
