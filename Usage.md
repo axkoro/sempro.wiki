@@ -25,16 +25,6 @@ graph-impute --strategy [knn|community|deepwalk] [--dataset NAME] [--edges PATH]
 - `config` (optional): specify an alternative path for the configuration file that maps dataset names to file paths.
   - Default: searches the working directory for a config file (e.g., `datasets.json`).
 
----
-
-This design allows you to run commands like:
-
-```bash
-graph-impute --strategy knn --dataset amazon --time
-```
-
-And have your program automatically look up the appropriate file paths for the "amazon" dataset from the configuration file in the working directory, while still allowing command-line overrides.
-
 
 # Python API
 
