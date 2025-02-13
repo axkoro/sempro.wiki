@@ -58,3 +58,8 @@ The python Graph class will wrap the actual C++ graph class (i.e. Graph\<double\
   - Missing features → #
   - Example:
  
+
+# The `datasets.json` Config
+
+- maps dataset names (such as "amazon") to paths for the edges, features (and optionally references) files
+- TODO
