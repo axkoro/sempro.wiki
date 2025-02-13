@@ -22,7 +22,7 @@ graph-impute --strategy [knn|community|deepwalk] [--edges PATH] [--features PATH
 
 # Python API
 
-**Very rough example usecase**:
+**Very rough** example usecase:
 
 ```python
 graph = Graph(edges_file, features_file, feature_type=[float, int, bool])
