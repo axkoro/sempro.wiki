@@ -1,4 +1,4 @@
-* How to use the CLI tool? → [[CLI documentation]]
+* How to use the CLI tool? → [[CLI documentation|Usage/CLI]]]]
 * How to use the package in Python? → [[API documentation]]
 * What do the input files have to look like? → [[Input files]]
 
@@ -45,9 +45,3 @@ graph.save("path/to/imputed_features.txt")
   - Separators tabs, spaces and commas
   - Missing features → #
   - Example:
- 
-
-# The `datasets.json` Config
-
-- maps dataset names (such as "amazon") to paths for the edges, features (and optionally references) files
-- TODO
