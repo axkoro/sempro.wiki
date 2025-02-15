@@ -1,6 +1,6 @@
-[[CLI documentation]]
-[[API documentation]]
-[[Formatting of the input files]]
+* How to use the CLI tool? → [[CLI documentation]]
+* How to use the package in Python? → [[API documentation]]
+* What do the input files have to look like? → [[Input files]]
 
 # Python API
 
