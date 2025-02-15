@@ -14,8 +14,7 @@ title: Input Files
 - Ordering
   * Within one edge: the nodes corresponding to the edge are ordered descending, i. e. if a line reads \`node1 node2\` it must hold that node2 \< node1.
   * All edges are ordered in an ascending manner, i. e. `2 0` must come before `3 0` and before `2 1`
-
-#### Example
+- **Example:**
 
 ```text
 2 0
