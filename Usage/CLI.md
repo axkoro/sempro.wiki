@@ -1,6 +1,7 @@
 ---
 title: CLI documentation
 ---
+
 # CLI Tool Usage Documentation
 
 This CLI tool performs graph data imputation using one of three strategies: **kNN**, **Community**, or **Attributed DeepWalk**. It supports evaluation of imputation quality and timing of processing steps.
@@ -96,3 +97,29 @@ graph-impute --strategy community --dataset amazon --evaluate --time
 
 - **`--learning-rate`**:  
   Learning rate for the optimizer. *(Default: `0.025`)*
+
+
+# The `datasets.yaml` Config
+
+Each dataset is defined as a top-level key with a custom name (e.g., "amazon"). For each dataset, you specify:
+- **feature_type:** the data type of features (e.g., bool, float, int).
+- **edges:** path to the file containing edge data.
+- **features:** path to the file containing feature data.
+- **reference:** (optional) path to the reference features file; include this only if you plan to use the "--evaluate" flag.
+
+The file uses YAML format, where each dataset key maps to its set of properties.
+
+### Example config
+
+```yaml
+amazon:
+  feature_type: bool
+  edges: ./data/input/amazon_edges.txt
+  features: ./data/input/amazon_features.txt
+  reference: ./data/reference/amazon_features.txt
+
+amazon_fraud:
+  feature_type: float
+  edges: ./data/input/amazon_fraud_edges.txt
+  features: ./data/input/amazon_fraud_features.txt
+```
