@@ -2,6 +2,7 @@
 title: CLI documentation
 ---
 
+
 # CLI Tool Usage Documentation
 
 This CLI tool performs graph data imputation using one of three strategies: **kNN**, **Community**, or **Attributed DeepWalk**. It supports evaluation of imputation quality and timing of processing steps.
@@ -69,6 +70,12 @@ graph-impute --strategy community --dataset amazon --evaluate --time
 ### Community Imputer Options
 - **`--community-algorithm`**:  
   Algorithm for community detection (e.g., `louvain`). *(Default: `louvain`)*
+- **`--max-levels`**:  
+  The maximum number of coarsening levels for the Louvain method. *(Default: `10`)*
+- **`--max-iterations`**:  
+  The maximum number of iterations in each coarsening level of the Louvain method. *(Default: `50`)*
+- **`--tolerance`**:  
+  The minimum improvement in modularity required to continue with the next iteration within the Louvain method. *(Default: `1e-4`)*
 
 ### DeepWalk Imputer Options
 - **`--fusion-coefficient`**:  
