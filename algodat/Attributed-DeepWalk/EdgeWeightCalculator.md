@@ -22,6 +22,8 @@
 
 **Resulting Edge Weights**
 
+fusion_coefficient = 0.4
+
 1 0:
 
 * MSS = 2 / 7 = 0,2857142857
