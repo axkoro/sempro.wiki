@@ -43,16 +43,16 @@ Source: [original paper](https://link.springer.com/article/10.1007/s00607-021-00
    * Find the k most similar neighbors and use their features
      * What similarity metric to use for the node embeddings
        * dot product
-       * cosine similarity
+       * **cosine similarity**
        * euclidian distance
      * How to use the features
        * average
-       * weighted average, e.g. $`f_i = \frac{\sum_{j \in N(i)} \text{sim}(i,j) \cdot f_j}{\sum_{j \in N(i)} \text{sim}(i,j)}`$
+       * **weighted average**, e.g. $`f_i = \frac{\sum_{j \in N(i)} \text{sim}(i,j) \cdot f_j}{\sum_{j \in N(i)} \text{sim}(i,j)}`$
    * Train a model that predicts features based on node embeddings
      * Perform supervised training using the subset of nodes where the features are observed
 2. Somehow increase the features influence on the embeddings
    * Within SkipGram
-     * Before starting the training, initialize the embedding vectors with the feature vectors (scaled to the correct dimension of course)
+     * **Before starting the training, initialize the embedding vectors with the feature vectors** (scaled to the correct dimension of course)
      * Add a term to the cost function that penalizes differences in embedding vectors between nodes with similar features
        * This could use the precomputed feature similarity values (from EdgeWeightCalculator) for determining the cost
    * Within Random Walks
