@@ -1,6 +1,7 @@
 ---
-title: API documentation
+title: API Documentation
 ---
+
 # Python API
 
 ### Example Usage
