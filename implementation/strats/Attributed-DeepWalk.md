@@ -10,6 +10,7 @@ Source: [original paper](https://link.springer.com/article/10.1007/s00607-021-00
 # Parameters
 
 1. Calculating the edge weights
+   * `no_edge_weights`
    * `fusion_coefficient`
      * Typical values: 0.5-0.6[^1]
 2. Random Walks
@@ -32,9 +33,33 @@ Source: [original paper](https://link.springer.com/article/10.1007/s00607-021-00
    * `num_epochs`
      * Typical values: 1[<sup>1</sup>](#fn-1)[<sup>2</sup>](#fn-2), 1-3[^4]
    * `learning_rate`
-     * Typical values: 2,5 %[<sup>2</sup>](#fn-2)[<sup>4</sup>](#fn-4)
+     * Typical values: 2.5 %[<sup>2</sup>](#fn-2)[<sup>4</sup>](#fn-4)
 4. Imputing features
-   * TODO
+   * `top_similar`
+
+### Potential parameters & tuning
+
+1. How to use the embeddings for imputation
+   * Find the k most similar neighbors and use their features
+     * What similarity metric to use for the node embeddings
+       * dot product
+       * cosine similarity
+       * euclidian distance
+     * How to use the features
+       * average
+       * weighted average, e.g. $`f_i = \frac{\sum_{j \in N(i)} \text{sim}(i,j) \cdot f_j}{\sum_{j \in N(i)} \text{sim}(i,j)}`$
+   * Train a model that predicts features based on node embeddings
+     * Perform supervised training using the subset of nodes where the features are observed
+2. Somehow increase the features influence on the embeddings
+   * Within SkipGram
+     * Before starting the training, initialize the embedding vectors with the feature vectors (scaled to the correct dimension of course)
+     * Add a term to the cost function that penalizes differences in embedding vectors between nodes with similar features
+       * This could use the precomputed feature similarity values (from EdgeWeightCalculator) for determining the cost
+   * Within Random Walks
+     * make it over-proportionally more likely to visit a node if the edge-weight is high (not just linearly)
+3. Tune Random Walks
+   * dynamically adjust transition probabilities
+     * e.g. make it less like to revisit a node you came from (like in node2vec)
 
 [^1]: [Attributed DeepWalk paper](https://link.springer.com/article/10.1007/s00607-021-00982-2e) [:leftwards_arrow_with_hook:<sup>2</sup>](#fnref-1-2) [:leftwards_arrow_with_hook:<sup>3</sup>](#fnref-1-3) [:leftwards_arrow_with_hook:<sup>4</sup>](#fnref-1-4) [:leftwards_arrow_with_hook:<sup>5</sup>](#fnref-1-5) [:leftwards_arrow_with_hook:<sup>6</sup>](#fnref-1-6)
 
