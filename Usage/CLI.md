@@ -1,6 +1,7 @@
 ---
-title: CLI documentation
+title: CLI Documentation
 ---
+
 
 
 # CLI Tool Usage Documentation
