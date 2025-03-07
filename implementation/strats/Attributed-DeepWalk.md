@@ -60,6 +60,9 @@ Source: [original paper](https://link.springer.com/article/10.1007/s00607-021-00
 3. Tune Random Walks
    * dynamically adjust transition probabilities
      * e.g. make it less like to revisit a node you came from (like in node2vec)
+4. Add an additional smoothing step after the imputation
+   * E.g. like where each (missing) feature is iteratively smoothed like this f_i^{(t+1)} = \alpha \, f_i^{(t)} + (1-\alpha) \frac{\sum_{j \in N(i)} \text{sim}(i,j) \, f_j^{(t)}}{\sum_{j \in N(i)} \text{sim}(i,j)}
+   * Non-missing features may or may not be fixed here
 
 [^1]: [Attributed DeepWalk paper](https://link.springer.com/article/10.1007/s00607-021-00982-2e) [:leftwards_arrow_with_hook:<sup>2</sup>](#fnref-1-2) [:leftwards_arrow_with_hook:<sup>3</sup>](#fnref-1-3) [:leftwards_arrow_with_hook:<sup>4</sup>](#fnref-1-4) [:leftwards_arrow_with_hook:<sup>5</sup>](#fnref-1-5) [:leftwards_arrow_with_hook:<sup>6</sup>](#fnref-1-6)
 
