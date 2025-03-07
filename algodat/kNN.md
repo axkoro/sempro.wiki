@@ -18,10 +18,3 @@
 ## Other Things to Try
 
 * Flag imputed features, so that they may be ignored for future imputations
-
-# Benchmarks
-
-* kNN on Twitch data set (M2 MacBook Air)
-  * !28: \~ 7,5 s
-  * https://gitlab.informatik.hu-berlin.de/axkoro/sempro/-/merge_requests/29: \~ 8,8 s
-    * Probably due to the virtual functions introduced
