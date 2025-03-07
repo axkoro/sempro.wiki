@@ -1,4 +1,6 @@
-[First draft](uploads/31b94ec63186ba8aa7ba47ba738eb532/kNN.pdf) with explanation for design decisions
+# Parameters
+
+* Flag imputed features, so that they may be ignored for future imputations
 
 # Potential Optimizations
 
@@ -13,8 +15,7 @@
   * Will need three additional arrays, on the other hand.
   * → Benchmark this
 * [ ] Use iterators instead of copying vectors (e.g. in `get_neighbours`)
-* [ ] Inline getters and setters
 
-## Other Things to Try
+# Design Decisions
 
-* Flag imputed features, so that they may be ignored for future imputations
+[Initial draft](uploads/31b94ec63186ba8aa7ba47ba738eb532/kNN.pdf) with explanation for design decisions
