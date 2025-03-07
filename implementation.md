@@ -1,4 +1,5 @@
 ---
-title: Implementation details
+title: Implementation Details
 ---
+
 
