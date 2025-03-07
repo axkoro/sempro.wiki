@@ -10,3 +10,4 @@ algodat/skipgram: algodat/Attributed-DeepWalk/skipgram
 EdgeWeightCalculator: algodat/Attributed-DeepWalk/EdgeWeightCalculator
 algodat: strats
 strats: implementation/strats
+implementation/strats/Graph: implementation/Graph
