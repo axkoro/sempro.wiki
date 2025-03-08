@@ -1,4 +1,4 @@
-# Parameters
+# Potential Parameters
 
 * Neighborhood: k-hop or k-nearest
 * Size of the neighborhood $`k`$
