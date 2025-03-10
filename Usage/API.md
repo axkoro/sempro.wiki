@@ -3,6 +3,7 @@ title: API Documentation
 ---
 
 
+
 # Python API
 
 ### Example Usage
@@ -10,6 +11,7 @@ title: API Documentation
 ```python
 edges_path = "path/to/edges.txt"
 features_path = "path/to/features.txt"
+reference_path = "path/to/reference_features.txt"
 output_path = "path/to/imputed_features.txt"
 
 graph = Graph.load(edges_path, features_path, feature_type=float)
