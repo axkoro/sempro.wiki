@@ -36,6 +36,8 @@ Source: [original paper](https://link.springer.com/article/10.1007/s00607-021-00
      * Typical values: 2.5 %[<sup>2</sup>](#fn-2)[<sup>4</sup>](#fn-4)
 4. Imputing features
    * `top_similar`
+   * `similarity_metric`
+     * Choices: "cosine" or "dot_product"
 
 ### Potential parameters & tuning
 
