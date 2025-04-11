@@ -1,4 +1,6 @@
-# Test Cases
+See the [original Attributed DeepWalk paper](https://link.springer.com/article/10.1007/s00607-021-00982-2) for details on the edge weight calculation
+
+## Unit-test test case
 
 ### Manual calculation for test case `generate_weighted_graph`
 
