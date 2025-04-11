@@ -16,6 +16,8 @@
 
 ### Optimization: Negative Sampling
 
+> See [[NegativeSampler]] for our implementation of the sampling mechanism.
+
 * **Problem**:
   * Theoretically, for each training pair we would have to perform two matrix-vector multiplications and then apply a [softmax function](https://de.wikipedia.org/wiki/Softmax-Funktion) over the entire output vector: $`y = \sigma(W' \cdot (W \cdot x))`$. Since the input vector is one-hot encoded, the first multiplication is actually only selecting a single column from $`W`$. But the second multiplication would require $`\text{embedding\_size} \cdot \text{num\_nodes}`$ double multiplications. Then we would have to apply the softmax to this vector which requires $`O(\text{num\_nodes})`$ exponentiation, summing and division operations. We would then have to propagate back and update all $`\text{embedding\_size} \cdot \text{num\_nodes}`$ weights in $`W'`$.
     * This would be computationally prohibitive (remember: we're doing this for every training pair).
