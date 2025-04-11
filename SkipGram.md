@@ -1,6 +1,3 @@
----
-title: Skip-Gram model
----
 # Theoretical Background
 
 ### Skip-gram Model
