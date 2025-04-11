@@ -1,6 +1,3 @@
----
-title: Louvain Community Detection
----
 # Potential Parameters
 
 * CommunityImputer
