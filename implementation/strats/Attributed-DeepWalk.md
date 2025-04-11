@@ -1,9 +1,9 @@
 # Algorithm
 
-1. Calculate edge weights based on feature similarity and structural similarity
-2. Perform random walks (that take these edge weights into account)
-3. Generate node embeddings by training the Skip-gram model (using the random walk results)
-4. Impute missing features using nodes that have similar embeddings
+1. Calculate edge weights based on feature similarity and structural similarity → [[EdgeWeightCalculator]]
+2. Perform random walks (that take these edge weights into account) → [[RandomWalkGenerator]]
+3. Generate node embeddings by training the Skip-gram model (using the random walk results) → [[SkipGram]]
+4. Impute missing features using nodes that have similar embeddings → [[Imputation Using Embeddings]]
 
 Source: [original paper](https://link.springer.com/article/10.1007/s00607-021-00982-2) & lecture slides
 
