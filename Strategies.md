@@ -1,0 +1,3 @@
+* [[kNN]]
+* [[Louvain]]
+* [[Attributed DeepWalk]]
