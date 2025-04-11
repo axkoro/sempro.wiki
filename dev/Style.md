@@ -1,6 +1,3 @@
----
-title: Style
----
 # Formatting
 
 1. Install _clang-format_ (should already ship with _clang_ or _MinGW_)
@@ -19,5 +16,3 @@ title: Style
 * Variables & functions: `snake_case`
 * Classes: `PascalCase` 
 * Constants: `UPPER_SNAKE_CASE`
-
-### 
