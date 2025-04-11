@@ -1,3 +1,3 @@
 * [[kNN]]
-* [[Louvain]]
+* [[Community Imputation]]
 * [[Attributed DeepWalk]]
